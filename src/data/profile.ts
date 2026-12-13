@@ -241,6 +241,45 @@ export type Post = { date: string; title: string; summary: string; tags: string[
 /** Articles et posts. Vide = la section Writing et son lien de navigation sont masqués. */
 const posts: Loc<Post>[] = [
   {
+    date: { en: '10 Dec 2026', fr: '10 déc. 2026' },
+    title: {
+      en: 'The same suite on my Mac and in Docker: 20 screenshots out of 21 fail, with no bug.',
+      fr: 'La même suite sur mon Mac et dans Docker : 20 captures sur 21 en échec, sans aucun bug.',
+    },
+    summary: {
+      en: 'The measured follow-up to my November post. Each system smooths text its own way, even with the same font file. Raising the threshold or embedding fonts does not help; the same Docker image for everyone does: 210 runs, 0 failures. On LinkedIn, in French.',
+      fr: "La suite mesurée de mon post de novembre. Chaque système lisse le texte à sa façon, même avec le même fichier de police. Monter le seuil ou embarquer ses polices ne suffit pas ; la même image Docker pour tout le monde, si : 210 exécutions, 0 échec. Sur LinkedIn.",
+    },
+    tags: [{ en: 'visual regression', fr: 'régression visuelle' }, 'docker', 'playwright'],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7536693909884960769/',
+  },
+  {
+    date: { en: '1 Dec 2026', fr: '1er déc. 2026' },
+    title: {
+      en: 'A test suite can fail with no bug in the app.',
+      fr: "Une suite de tests peut échouer sans aucun bug dans l'application.",
+    },
+    summary: {
+      en: 'When tests share their data, they get in each other’s way. Real runs of 40 Playwright tests, in video: 0 failures one at a time, up to 11 with 4 workers, 0 again when each test creates its own data. On LinkedIn, in French.',
+      fr: 'Quand les tests partagent leurs données, ils se gênent entre eux. De vrais runs de 40 tests Playwright, en vidéo : 0 échec un par un, jusqu’à 11 à 4 à la fois, 0 quand chaque test crée ses propres données. Sur LinkedIn.',
+    },
+    tags: [{ en: 'test data', fr: 'données de test' }, { en: 'parallel runs', fr: 'parallélisme' }, 'playwright'],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7533432339754942464/',
+  },
+  {
+    date: { en: '24 Nov 2026', fr: '24 nov. 2026' },
+    title: {
+      en: 'Nobody would let this through in product code. In test code, we do.',
+      fr: 'En revue de code, personne ne laisserait passer ça dans le produit. Dans le code de test, si.',
+    },
+    summary: {
+      en: 'A God object against à-la-carte fixtures, on 8 Playwright tests. Changing one cart selector: 38 lines to read instead of 12, 8 tests to rerun instead of 2, and the same suite duration. On LinkedIn, in French.',
+      fr: 'Un God object contre des fixtures à la carte, sur 8 tests Playwright. Pour un sélecteur du panier modifié : 38 lignes à lire au lieu de 12, 8 tests à relancer au lieu de 2, et la même durée de suite. Sur LinkedIn.',
+    },
+    tags: [{ en: 'test architecture', fr: 'architecture des tests' }, 'fixtures', 'playwright'],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7530895860688388099/',
+  },
+  {
     date: { en: '17 Nov 2026', fr: '17 nov. 2026' },
     title: {
       en: 'Lighthouse gives my site 100 in accessibility. It does not check tab order.',

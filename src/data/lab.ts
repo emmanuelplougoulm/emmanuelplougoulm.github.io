@@ -215,6 +215,66 @@ const experiments: Loc<Experiment>[] = [
       fr: "Aucune stratégie n'a vu le contour de focus supprimé : une capture prise au repos ne montre aucun focus.",
     },
   },
+  {
+    num: '07',
+    slug: '07-cout-par-client',
+    date: { en: '11 Dec 2026', fr: '11 déc. 2026' },
+    title: {
+      en: 'One folder of pages per client, or components and a config?',
+      fr: 'Un dossier de pages par client, ou des composants et une config ?',
+    },
+    question: {
+      en: 'When an app serves several white-label clients, what does one more client cost in test code, and what does a change cost as clients pile up?',
+      fr: "Quand une application sert plusieurs clients en marque blanche, que coûte un client de plus dans le code de test, et que coûte un changement quand les clients s'accumulent ?",
+    },
+    setup: {
+      en: 'A small fictional sign-up app (identity, document, signature) configured by 10 clients, with 2 tests each. Two organisations with the same locators and data: a folder copied per client, or 3 shared components, a journey driven by the config and one config file per client. Clients added one by one in Git, then 3 changes measured from 1 to 10 clients.',
+      fr: "Une petite application d'inscription fictive (identité, justificatif, signature) que 10 clients configurent, avec 2 tests chacun. Deux organisations, mêmes locators et mêmes données : un dossier copié par client, ou 3 composants partagés, un parcours piloté par la config et un fichier de config par client. Les clients arrivent un par un dans Git, puis 3 changements mesurés de 1 à 10 clients.",
+    },
+    figures: [
+      { value: '844 / 229', label: { en: 'lines of test code at 10 clients, copy against components', fr: 'lignes de code de test à 10 clients, copie contre composants' } },
+      { value: '10 / 1', label: { en: 'files to touch to rename a shared button, at 10 clients', fr: 'fichiers à toucher pour renommer un bouton commun, à 10 clients' } },
+      { value: '2 / 20', label: { en: 'tests rerun after a change to one client: the only point where the copy wins', fr: "tests relancés après un changement chez un seul client : le seul point où la copie gagne" } },
+    ],
+    takeaway: {
+      en: 'Copying is a deferred cost. Adding a client takes about the same typing either way (6 to 12 lines to adapt, 8 to 10 lines of config), but each copy leaves 63 to 92 more lines to maintain, and every shared change touches one file per client. Components cost more for the first client and pay back from the second.',
+      fr: "La copie est un coût différé. Ajouter un client demande à peu près autant de frappe dans les deux cas (6 à 12 lignes à adapter, 8 à 10 lignes de config), mais chaque copie laisse 63 à 92 lignes de plus à maintenir, et chaque changement commun touche un fichier par client. Les composants coûtent plus cher au premier client et sont remboursés dès le deuxième.",
+    },
+    limit: {
+      en: 'The copies here are perfect. In a real repository they drift apart over time, and copying costs more than measured.',
+      fr: 'Les copies sont parfaites ici. Dans un vrai dépôt, elles divergent avec le temps, et la copie coûte plus cher que mesuré.',
+    },
+  },
+  {
+    num: '09',
+    slug: '09-runners-multi-os',
+    date: { en: '13 Dec 2026', fr: '13 déc. 2026' },
+    title: {
+      en: 'One visual suite per OS on GitHub runners: what it adds, and at what cost',
+      fr: "Une suite visuelle par système sur les runners GitHub : ce qu'elle apporte, et à quel prix",
+    },
+    question: {
+      en: 'If each system keeps its own references and runs on its own runner, is the suite stable? Does it catch the same defects? Does it see real differences the Docker image misses? And what does it cost?',
+      fr: "Si chaque système a ses propres références et tourne sur son propre runner, la suite est-elle stable ? Rattrape-t-elle les mêmes défauts ? Voit-elle des écarts réels que l'image Docker ne voit pas ? Et combien coûte-t-elle ?",
+    },
+    setup: {
+      en: "Two product cards, one with a web font and one with the system font stack, captured with a strict comparison on GitHub's Ubuntu, macOS and Windows runners and in Playwright's Docker image. 5 stability runs, 4 injected visual defects, each machine compared to every other machine's references, and the font each browser really draws.",
+      fr: "Deux cartes produit, l'une en police web, l'autre avec la pile de polices système, capturées en comparaison stricte sur les runners Ubuntu, macOS et Windows de GitHub et dans l'image Docker de Playwright. 5 runs de stabilité, 4 défauts visuels injectés, chaque machine comparée aux références de chaque autre, et la police que chaque navigateur dessine vraiment.",
+    },
+    figures: [
+      { value: '0', label: { en: 'failures in 5 runs on each system against its own references, and the 4 defects caught everywhere', fr: 'échec sur 5 runs, sur chaque système contre ses propres références, et les 4 défauts rattrapés partout' } },
+      { value: { en: '16%', fr: '16 %' }, label: { en: 'gap in text width between systems, with the same layout everywhere', fr: "d'écart de largeur de texte entre systèmes, avec la même mise en page partout" } },
+      { value: { en: '$0.15', fr: '0,15 $' }, label: { en: 'per run on a private repo for the three systems, against $0.012 for the Docker image alone', fr: "par run sur un dépôt privé pour les trois systèmes, contre 0,012 $ pour la seule image Docker" } },
+    ],
+    takeaway: {
+      en: 'A suite per system works: as stable as the Docker image, and it catches the same defects. It costs more: a macOS minute costs more than 10 times a Linux one, and three reference sets to regenerate and review for each intended UI change. The Docker image for every commit, the macOS and Windows runners less often, for another question: does the page hold on each system?',
+      fr: "Une suite par système fonctionne : aussi stable que l'image Docker, et elle rattrape les mêmes défauts. Elle coûte plus cher : une minute macOS coûte plus de 10 fois une minute Linux, et trois jeux de références à régénérer et relire à chaque changement voulu de l'interface. L'image Docker à chaque commit, les runners macOS et Windows moins souvent, pour une autre question : la page tient-elle sur chaque système ?",
+    },
+    limit: {
+      en: 'On this page the differences between systems changed pixels, not layout: nothing overflowed anywhere. A tighter page, where a system could make text overflow, was not measured.',
+      fr: "Sur cette page, les écarts entre systèmes changent les pixels, pas la mise en page : rien ne déborde nulle part. Une page plus serrée, où un système pourrait faire déborder un texte, n'a pas été mesurée.",
+    },
+  },
 ];
 
 export function getExperiments(lang: Lang): Experiment[] {
