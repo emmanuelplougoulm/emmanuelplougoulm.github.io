@@ -241,6 +241,19 @@ export type Post = { date: string; title: string; summary: string; tags: string[
 /** Articles et posts. Vide = la section Writing et son lien de navigation sont masqués. */
 const posts: Loc<Post>[] = [
   {
+    date: { en: '14 Dec 2026', fr: '14 déc. 2026' },
+    title: {
+      en: 'One visual suite per OS on GitHub runners: what I confirmed, learned and discovered.',
+      fr: "Une suite visuelle par système sur les runners GitHub : ce que j'ai confirmé, appris et découvert.",
+    },
+    summary: {
+      en: 'A comment on my previous post said that staying on Linux hides what Mac and Windows users see. So I measured it: each system is stable against its own references and catches every injected defect, but it costs twice: a macOS minute is more than 10 times a Linux one, and three reference sets to maintain instead of one. On LinkedIn, in French.',
+      fr: "Sous mon post précédent, on m'a objecté qu'en restant sous Linux, je fermais les yeux sur ce que voient les utilisateurs Mac et Windows. Je l'ai mesuré : chaque système est stable avec ses propres références et rattrape tous les défauts injectés, mais ça coûte deux fois : une minute macOS vaut plus de 10 fois une minute Linux, et trois jeux de références à maintenir au lieu d'un. Sur LinkedIn.",
+    },
+    tags: [{ en: 'visual regression', fr: 'régression visuelle' }, 'github actions', 'playwright'],
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7538143258338656256/',
+  },
+  {
     date: { en: '10 Dec 2026', fr: '10 déc. 2026' },
     title: {
       en: 'The same suite on my Mac and in Docker: 20 screenshots out of 21 fail, with no bug.',
